@@ -9,7 +9,12 @@ export interface HTMLAudioProps {
 }
 
 export function useAudio(props: HTMLAudioProps) {
-  const element = new Audio(props.src);
+  const [element] = useState(() => {
+    const audio = new Audio();
+    audio.preload = "none"; // download the track only when it is played
+    audio.src = props.src;
+    return audio;
+  });
   const ref = useRef<HTMLAudioElement>(element);
 
   const [state, setState] = useState<HTMLAudioState>({

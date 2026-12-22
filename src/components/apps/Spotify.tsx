@@ -1,4 +1,3 @@
-import React from "react";
 import { useStore } from "~/stores";
 
 const SPOTIFY_URL = import.meta.env.VITE_SPOTIFY_URL ?? "https://spotify-clone-xi-one-47.vercel.app";

@@ -1,17 +1,22 @@
-import React from "react";
+import { useShallow } from "zustand/react/shallow";
+import React, { Suspense, lazy } from "react";
 import { createRoot } from "react-dom/client";
 import { motion, AnimatePresence } from "framer-motion";
 import { useStore } from "~/stores";
 
-import Desktop from "~/pages/Desktop";
 import Login from "~/pages/Login";
 import Boot from "~/pages/Boot";
 
 import "@unocss/reset/tailwind.css";
 import "uno.css";
-import "katex/dist/katex.min.css";
 import "~/styles/index.css";
 import { AudioProvider } from "~/context/AudioContext";
+import { useWindowSize } from "~/hooks/useWindowSize";
+
+const loadDesktop = () => import("~/pages/Desktop");
+const loadMobile = () => import("~/pages/Mobile");
+const Desktop = lazy(loadDesktop);
+const Mobile = lazy(loadMobile);
 
 // Match the bright transition shown when unlocking macOS.
 const loginExitVariants = {
@@ -26,9 +31,6 @@ const loginExitVariants = {
     },
   },
 };
-
-import Mobile from "~/pages/Mobile";
-import { useWindowSize } from "~/hooks/useWindowSize";
 
 const desktopEnterVariants = {
   initial: { opacity: 0, scale: 0.97, filter: "brightness(2)" },
@@ -63,13 +65,21 @@ export default function App() {
   const { winWidth } = useWindowSize();
   const isMobile = winWidth < 768;
 
-  const { dark, getWallpaper, iconStyle, tintWindows } = useStore((s) => ({
+  const { dark, activeWallpaper, iconStyle, tintWindows } = useStore(useShallow((s) => ({
     dark: s.dark,
-    getWallpaper: s.getWallpaper,
+    activeWallpaper: s.getWallpaper(),
     iconStyle: s.iconStyle,
     tintWindows: s.tintWindows,
-  }));
-  const activeWallpaper = getWallpaper();
+  })));
+
+  // Fetch the next screen while the login page is showing.
+  useEffect(() => {
+    if (isMobile) loadMobile();
+    else {
+      loadDesktop();
+      import("~/components/apps/Bear"); // opens by default
+    }
+  }, [isMobile]);
 
   useEffect(() => {
     if (dark) document.documentElement.classList.add("dark");
@@ -153,21 +163,23 @@ export default function App() {
             animate="animate"
             style={{ position: "absolute", inset: 0, zIndex: 1 }}
           >
-            {isMobile ? (
-              <Mobile
-                setLogin={setLogin}
-                shutMac={shutMac}
-                sleepMac={sleepMac}
-                restartMac={restartMac}
-              />
-            ) : (
-              <Desktop
-                setLogin={setLogin}
-                shutMac={shutMac}
-                sleepMac={sleepMac}
-                restartMac={restartMac}
-              />
-            )}
+            <Suspense fallback={null}>
+              {isMobile ? (
+                <Mobile
+                  setLogin={setLogin}
+                  shutMac={shutMac}
+                  sleepMac={sleepMac}
+                  restartMac={restartMac}
+                />
+              ) : (
+                <Desktop
+                  setLogin={setLogin}
+                  shutMac={shutMac}
+                  sleepMac={sleepMac}
+                  restartMac={restartMac}
+                />
+              )}
+            </Suspense>
           </motion.div>
         )}
 

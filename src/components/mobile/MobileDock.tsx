@@ -1,14 +1,10 @@
-import React from "react";
 import { apps } from "~/configs";
 import { useStore } from "~/stores";
 
 export default function MobileDock({ openApp }: { openApp: (id: string) => void }) {
   const dockApps = ["facetime", "messages", "safari", "music"];
 
-  const { dark, iconStyle } = useStore((s) => ({
-    dark: s.dark,
-    iconStyle: s.iconStyle,
-  }));
+  const dark = useStore((s) => s.dark);
 
   const bgClass = dark 
     ? "bg-white/20 shadow-[0_0_20px_rgba(0,0,0,0.2)]" 

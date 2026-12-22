@@ -1,4 +1,4 @@
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { useAudioContext } from "~/context/AudioContext";
 import music from "~/configs/music";
 
@@ -51,7 +51,7 @@ export default function MusicApp() {
   const { audioState, controls } = useAudioContext();
   const [activeTrack, setActiveTrack] = useState(() => TRACKS[0]);
   const [progress, setProgress] = useState(35);
-  const [volume, setVolume] = useState(80);
+  const [volume] = useState(80);
 
   useEffect(() => {
     if (!audioState.playing) return;

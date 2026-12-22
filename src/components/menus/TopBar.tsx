@@ -1,7 +1,7 @@
+import { useShallow } from "zustand/react/shallow";
 import React from "react";
 import { format } from "date-fns";
 import { AnimatePresence } from "framer-motion";
-import { isFullScreen } from "~/utils";
 import type { MacActions } from "~/types";
 import { useAudioContext } from "~/context/AudioContext";
 
@@ -84,19 +84,18 @@ const TopBar = (props: TopBarProps) => {
     showAppleMenu: false
   });
 
-  const { audio, audioState, controls, audioRef } = useAudioContext();
-  const { winWidth, winHeight } = useWindowSize();
+  const { audioState, controls } = useAudioContext();
+  const { winWidth } = useWindowSize();
   const isMobile = winWidth < 768;
 
-  const { volume, wifi } = useStore((state) => ({
+  const { volume, wifi } = useStore(useShallow((state) => ({
     volume: state.volume,
     wifi: state.wifi
-  }));
-  const { toggleFullScreen, setVolume, setBrightness } = useStore((state) => ({
-    toggleFullScreen: state.toggleFullScreen,
+  })));
+  const { setVolume, setBrightness } = useStore(useShallow((state) => ({
     setVolume: state.setVolume,
     setBrightness: state.setBrightness
-  }));
+  })));
 
   useInterval(() => {
     setState({

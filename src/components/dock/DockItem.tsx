@@ -4,7 +4,8 @@ import {
   useMotionValue,
   useSpring,
   useTransform,
-  useAnimationFrame,
+  frame,
+  cancelFrame,
   type MotionValue
 } from "framer-motion";
 
@@ -45,18 +46,26 @@ const useDockHoverAnimation = (
 
   const width = useTransform(widthPX, (width) => `${width / 16}rem`);
 
-  useAnimationFrame(() => {
-    const el = ref.current;
-    const mouseXVal = mouseX.get();
-    if (el && mouseXVal !== null) {
+  // Measure on each frame only while the pointer is over the dock.
+  useEffect(() => {
+    const measure = () => {
+      const el = ref.current;
+      const x = mouseX.get();
+      if (!el || x === null) return;
       const rect = el.getBoundingClientRect();
-      const imgCenterX = rect.left + rect.width / 2;
-      const distanceDelta = mouseXVal - imgCenterX;
-      distance.set(distanceDelta);
-      return;
-    }
-    distance.set(beyondTheDistanceLimit);
-  });
+      distance.set(x - (rect.left + rect.width / 2));
+    };
+    const unsubscribe = mouseX.on("change", (x) => {
+      if (x === null) {
+        cancelFrame(measure);
+        distance.set(beyondTheDistanceLimit);
+      } else frame.read(measure, true);
+    });
+    return () => {
+      unsubscribe();
+      cancelFrame(measure);
+    };
+  }, [mouseX, ref, distance, beyondTheDistanceLimit]);
 
   return { width, widthPX };
 };

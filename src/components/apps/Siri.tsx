@@ -52,7 +52,6 @@ const SpeechRecognitionAPI =
 export default function Siri({ closeSiri }: { closeSiri?: () => void }) {
   const [phase, setPhase] = useState<SiriPhase>("idle");
   const [responseText, setResponseText] = useState("");
-  const [inputText, setInputText] = useState("");
 
   const recognitionRef = useRef<any>(null);
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
@@ -293,15 +292,6 @@ export default function Siri({ closeSiri }: { closeSiri?: () => void }) {
     }
   }, [apiKey, executeTool, speakText]);
 
-  const handleTextInput = useCallback(async (text: string) => {
-    const cleaned = (text || "").trim();
-    if (!cleaned) return;
-    setResponseText(`You typed: "${cleaned}"`);
-    setPhase("processing");
-    await executeAgent(cleaned);
-    setInputText("");
-  }, [executeAgent]);
-
   const handleTranscription = useCallback(async (text: string) => {
     const cleaned = (text || "").trim();
     if (!cleaned) {
@@ -325,7 +315,6 @@ export default function Siri({ closeSiri }: { closeSiri?: () => void }) {
 
     recognition.onresult = (event: any) => {
       const transcript = event.results[0][0].transcript;
-      const confidence = event.results[0][0].confidence;
       setPhase("processing");
       handleTranscription(transcript);
     };
@@ -511,7 +500,6 @@ export default function Siri({ closeSiri }: { closeSiri?: () => void }) {
     boxText = 'Say "Hey Siri" or type your question below.';
   }
 
-  const isTypingMode = inputText.length > 0;
   const isAuraActive = phase === "speaking" || phase === "processing" || phase === "recording";
 
   return (
