@@ -24,8 +24,6 @@ interface NavSectionProps extends NavProps {
 }
 
 const NavSection = ({ width, section, setGoURL }: NavSectionProps) => {
-  const grid = width < 640 ? "grid-template-columns: repeat(4, minmax(0, 1fr))" : "grid-template-columns: repeat(9, minmax(0, 1fr))";
-
   return (
     <div style={{ margin: "0 auto", width: "100%", maxWidth: "800px", padding: "32px 16px 0" }}>
       <div style={{ fontWeight: 600, marginLeft: "8px", fontSize: width < 640 ? "20px" : "24px", color: "var(--lg-text-primary, #1c1c1e)" }}>
@@ -189,10 +187,6 @@ const Safari = ({ width = 800 }: SafariProps) => {
     const keyCode = e.key;
     if (keyCode === "Enter") setGoURL((e.target as HTMLInputElement).value);
   };
-
-  const tabTitle = state.goURL
-    ? (() => { try { return new URL(state.goURL).hostname.replace(/^www\./, ""); } catch { return state.goURL; } })()
-    : "New Tab";
 
   return (
     <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: "var(--lg-bg)", }}>

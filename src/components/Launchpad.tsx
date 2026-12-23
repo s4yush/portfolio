@@ -16,8 +16,7 @@ const placeholderText = "Search";
 export default function Launchpad({ show, toggleLaunchpad }: LaunchpadProps) {
   const dark = useStore((state) => state.dark);
   const setSafariUrl = useStore((state) => state.setSafariUrl);
-  const getWallpaper = useStore((state) => state.getWallpaper);
-  const activeWallpaper = getWallpaper();
+  const activeWallpaper = useStore((state) => state.getWallpaper());
   const { winWidth } = useWindowSize();
   const isMobile = winWidth < 768;
 

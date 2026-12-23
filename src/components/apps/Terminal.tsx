@@ -331,7 +331,10 @@ export default class Terminal extends React.Component<{}, TerminalState> {
           id={`terminal-input-${id}`}
           className="flex-1 px-1 text-white outline-none bg-transparent"
           onKeyDown={this.keyPress}
-          autoFocus={true}
+          // The first row mounts while the window is still animating in from below the
+          // screen; scrolling to it would push the whole desktop out of view.
+          ref={id === 0 ? (el) => el?.focus({ preventScroll: true }) : undefined}
+          autoFocus={id !== 0}
         />
       </div>
     );

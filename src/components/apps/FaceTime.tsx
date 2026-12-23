@@ -1,8 +1,7 @@
-import React, { useRef, useState } from "react";
+import { useRef, useState } from "react";
 import Webcam from "react-webcam";
 import { format } from "date-fns";
 import { useStore } from "~/stores";
-import { motion } from "framer-motion";
 
 interface SidebarProps {
   state: FaceTimeState;

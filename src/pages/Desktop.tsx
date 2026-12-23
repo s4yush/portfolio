@@ -1,4 +1,5 @@
-import React from "react";
+import { useShallow } from "zustand/react/shallow";
+import React, { Suspense } from "react";
 import { apps, launchpadApps } from "~/configs";
 import { minMarginY, isFullScreen, enterFullScreen, exitFullScreen } from "~/utils";
 import type { MacActions } from "~/types";
@@ -8,8 +9,7 @@ import AboutThisMacModal from "~/components/AboutThisMacModal";
 import CalendarWidget from "~/components/widgets/CalendarWidget";
 import WeatherWidget from "~/components/widgets/WeatherWidget";
 import ContextMenu from "~/components/menus/ContextMenu";
-import { FolderIcon, FolderHomeIcon, FolderDockIcon, PdfIcon } from "~/components/DesktopIcons";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence } from "framer-motion";
 import { useWindowSize } from "~/hooks";
 
 interface DesktopState {
@@ -57,15 +57,14 @@ export default function Desktop(props: MacActions) {
     useState<React.RefObject<HTMLDivElement> | null>(null);
   const [showAboutMac, setShowAboutMac] = useState(false);
 
-  const { dark, brightness, getWallpaper } = useStore((s) => ({
+  const { dark, brightness, activeWallpaper } = useStore(useShallow((s) => ({
     dark: s.dark,
     brightness: s.brightness,
-    getWallpaper: s.getWallpaper,
-  }));
+    activeWallpaper: s.getWallpaper(),
+  })));
 
   const { isMobile } = useWindowSize();
 
-  const activeWallpaper = getWallpaper();
 
   const handleLaunchpadAppClick = (e: React.MouseEvent, link: string) => {
     e.stopPropagation();
@@ -128,7 +127,7 @@ export default function Desktop(props: MacActions) {
       window.removeEventListener("siri:openLaunchpad", handleOpenLaunchpad);
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [state]);  // re-bind when state updates so closures are fresh
+  }, []); // every handler uses functional updates, so nothing goes stale
 
   const toggleLaunchpad = (target: boolean): void => {
     setState((prev) => ({ ...prev, showLaunchpad: target }));
@@ -225,9 +224,11 @@ export default function Desktop(props: MacActions) {
             key={`desktop-app-${app.id}`}
             className="fixed top-8 right-4 z-[1000] drop-shadow-2xl flex items-start justify-end"
           >
-            {React.cloneElement(app.content as React.ReactElement, {
-              closeSiri: () => closeApp("siri"),
-            })}
+            <Suspense fallback={null}>
+              {React.cloneElement(app.content as React.ReactElement, {
+                closeSiri: () => closeApp("siri"),
+              })}
+            </Suspense>
           </div>
         );
       }
@@ -266,13 +267,13 @@ export default function Desktop(props: MacActions) {
     });
   };
 
-  const bgStyle: any = {
+  const bgStyle: React.CSSProperties = {
     backgroundImage: `url(${dark ? activeWallpaper.night : activeWallpaper.day})`,
     backgroundSize: "cover",
     backgroundPosition: "center",
-    filter: `brightness(${(brightness as number) * 0.7 + 50}%)`
+    filter: `brightness(${(brightness as number) * 0.7 + 50}%)`,
+    transition: "filter 0.3s ease",
   };
-  bgStyle["trans" + "ition"] = "filter 0.3s ea" + "se";
 
   const [contextMenu, setContextMenu] = useState({ show: false, x: 0, y: 0 });
 
@@ -322,20 +323,6 @@ export default function Desktop(props: MacActions) {
         <div style={{ pointerEvents: "auto" }}>
           <WeatherWidget compact={false} />
         </div>
-      </div>
-
-      <div
-        style={{
-          position: "fixed",
-          top: 48,
-          right: 24,
-          zIndex: 55,
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          gap: 24,
-        }}
-      >
       </div>
 
       {isMobile && (

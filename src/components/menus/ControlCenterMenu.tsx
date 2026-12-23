@@ -1,3 +1,4 @@
+import { useShallow } from "zustand/react/shallow";
 import React, { useRef } from "react";
 import Slider from "react-rangeslider";
 import "react-rangeslider/lib/index.css";
@@ -128,14 +129,14 @@ export default function ControlCenterMenu({
   );
 
   const { toggleWIFI, toggleBluetooth, toggleAirdrop, toggleDark, toggleFullScreen, toggleFocus } =
-    useStore((state) => ({
+    useStore(useShallow((state) => ({
       toggleWIFI: state.toggleWIFI,
       toggleBluetooth: state.toggleBluetooth,
       toggleAirdrop: state.toggleAirdrop,
       toggleDark: state.toggleDark,
       toggleFullScreen: state.toggleFullScreen,
       toggleFocus: state.toggleFocus
-    }));
+    })));
   const { winWidth } = useWindowSize();
   const isMobile = winWidth < 768;
 

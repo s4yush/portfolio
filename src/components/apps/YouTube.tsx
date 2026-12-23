@@ -1,4 +1,3 @@
-import React from "react";
 import { useStore } from "~/stores";
 
 const YOUTUBE_URL = import.meta.env.VITE_YOUTUBE_URL ?? "https://streamifyhub.vercel.app";

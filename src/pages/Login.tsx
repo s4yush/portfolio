@@ -1,25 +1,20 @@
 import React from "react";
-import { user } from "~/configs";
+import user from "~/configs/user";
 import type { MacActions } from "~/types";
-import moment from "moment";
+import { format } from "date-fns";
 import { motion, AnimatePresence } from "framer-motion";
 
 export default function Login(props: MacActions) {
-  const [password, setPassword] = useState("");
-  const [sign, setSign] = useState("Press enter to login");
   const dark = useStore((state) => state.dark);
-  const getWallpaper = useStore((state) => state.getWallpaper);
-  const activeWallpaper = getWallpaper();
+  const activeWallpaper = useStore((state) => state.getWallpaper());
   const [isloginOpen, setIsLoginOpen] = useState(false);
-  const [time, setTime] = useState(moment().format("h:mm"));
-  const [period, setPeriod] = useState(moment().format("A"));
-  const [date, setDate] = useState(moment().format("dddd, MMMM D"));
+  const [time, setTime] = useState(format(new Date(), "h:mm"));
+  const [date, setDate] = useState(format(new Date(), "EEEE, MMMM d"));
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setTime(moment().format("h:mm"));
-      setPeriod(moment().format("A"));
-      setDate(moment().format("dddd, MMMM D"));
+      setTime(format(new Date(), "h:mm"));
+      setDate(format(new Date(), "EEEE, MMMM d"));
     }, 1000);
 
     return () => clearInterval(interval);
@@ -29,10 +24,6 @@ export default function Login(props: MacActions) {
     const keyCode = e.key;
     if (keyCode === "Enter" || keyCode === "Space" || keyCode === "Tab")
       props.setLogin(true);
-  };
-
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>): void => {
-    setPassword(e.target.value);
   };
 
   return (

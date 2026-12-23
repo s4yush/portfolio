@@ -1,4 +1,5 @@
-import React, { useState, useRef } from "react";
+import { useShallow } from "zustand/react/shallow";
+import React, { Suspense, useState, useRef } from "react";
 import { apps } from "~/configs";
 import { useStore } from "~/stores";
 import type { MacActions } from "~/types";
@@ -19,17 +20,16 @@ export default function Mobile(props: MacActions) {
 
   const { audioState, controls } = useAudioContext();
 
-  const { dark, brightness, getWallpaper, volume } = useStore((s) => ({
+  const { dark, brightness, activeWallpaper } = useStore(useShallow((s) => ({
     dark: s.dark,
     brightness: s.brightness,
-    getWallpaper: s.getWallpaper,
-    volume: s.volume,
-  }));
+    activeWallpaper: s.getWallpaper(),
+  })));
 
-  const { setVolume, setBrightness } = useStore((s) => ({
+  const { setVolume, setBrightness } = useStore(useShallow((s) => ({
     setVolume: s.setVolume,
     setBrightness: s.setBrightness,
-  }));
+  })));
 
   const setAudioVolume = (value: number): void => {
     setVolume(value);
@@ -40,7 +40,6 @@ export default function Mobile(props: MacActions) {
     setBrightness(value);
   };
 
-  const activeWallpaper = getWallpaper();
 
   const openApp = (id: string) => {
     setActiveApp(id);
@@ -172,7 +171,7 @@ export default function Mobile(props: MacActions) {
                  {(() => {
                     const app = apps.find(a => a.id === activeApp);
                     if (!app) return null;
-                    return app.content;
+                    return <Suspense fallback={null}>{app.content}</Suspense>;
                  })()}
                </div>
 

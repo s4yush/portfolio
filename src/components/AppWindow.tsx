@@ -1,4 +1,4 @@
-import React from "react";
+import React, { Suspense } from "react";
 import { Rnd } from "react-rnd";
 import { minMarginX, minMarginY, appBarHeight } from "~/utils";
 import { motion } from "framer-motion";
@@ -247,7 +247,7 @@ const Window = (props: WindowProps) => {
           animate={{ opacity: 1, filter: "blur(0px)" }}
           transition={{ duration: 0.15, delay: 0.35, ease: "easeOut" }}
         >
-          {children}
+          <Suspense fallback={null}>{children}</Suspense>
         </motion.div>
       </motion.div>
     </Rnd>

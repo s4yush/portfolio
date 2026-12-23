@@ -1,5 +1,4 @@
-import React, { useState, useEffect } from "react";
-import { useStore } from "~/stores";
+import { useState, useEffect } from "react";
 
 interface StatusBarProps {
   isAppOpen: boolean;
@@ -18,8 +17,6 @@ export default function StatusBar({ isAppOpen, appTitle, onLeftTap, onRightTap }
 
   const h = time.getHours().toString().padStart(2, '0');
   const m = time.getMinutes().toString().padStart(2, '0');
-
-  const dark = useStore((s) => s.dark);
 
   return (
     <div style={{
