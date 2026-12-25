@@ -102,7 +102,7 @@ export const pages = [
   },
   {
     id: "site-speed", group: "This portfolio", title: "Why it is fast", keys: "portfolio site fast size kb download big optimise light",
-    text: `- The first screen needs about 160 KB on a computer and 80 KB on a phone, pictures included. The version before needed 1.3 MB.\n- Each app is downloaded when you open it, or when the pointer touches its icon\n- Pictures are AVIF files, and phones get smaller ones\n- There are no web fonts`,
+    text: `- The first screen needs about 150 KB on a computer and 70 KB on a phone, pictures included. The version before needed 1.3 MB.\n- Each app is downloaded when you open it, or when the pointer touches its icon\n- Pictures are AVIF files, and phones get smaller ones\n- There are no web fonts`,
   },
   {
     id: "site-windows", group: "This portfolio", title: "Windows and the Dock", keys: "portfolio site window dock move drag resize minimise maximise snap animation",
@@ -166,12 +166,16 @@ const EMPTY = new Set(
   sakta sakte sakti toh to bhai yaar kuch koi kaunsa kaunsi kaunse kitna kitne kitni iska iske isko uska uske tum aap mera mere mujhe bare baare`.split(/\s+/),
 );
 
+// Questions about the rest of the world, unless they name a project too.
+const OUTSIDE = /\b(cricket|ipl|football|movies?|films?|bollywood|news|bitcoin|crypto|stock market|elections?|president|minister|recipes?)\b/;
+const OURS = /suyash|code ?sphere|portfolio|git ?hub/;
+
 const stem = (word) => {
   for (const end of ["ing", "ed", "es", "s", "e"]) if (word.length - end.length >= 3 && word.endsWith(end)) return word.slice(0, -end.length);
   return word;
 };
 const words = (text) =>
-  (text.toLowerCase().replace(/code sphere/g, "codesphere").replace(/git hub/g, "github").replace(/c\+\+/g, "cpp").replace(/'s\b/g, "").match(/[\p{L}\p{M}\p{N}]+(\.\p{N}+)*/gu) ?? []).map((w) => {
+  (text.toLowerCase().replace(/code sphere/g, "codesphere").replace(/git hub/g, "github").replace(/c\+\+/g, "cpp").replace(/what'?s new|kya naya|naya kya|\bnews\b/g, "version").replace(/'s\b/g, "").match(/[\p{L}\p{M}\p{N}]+(\.\p{N}+)*/gu) ?? []).map((w) => {
     const same = SAME[w] ?? w;
     return { empty: EMPTY.has(same), stem: stem(same) };
   });
@@ -203,6 +207,7 @@ const spell = (w) =>
 // The pages that fit a question best, with how well they fit. "group" is the project the talk is about, "pull" how much that counts.
 export function find(question, count = 3, group = "", pull = 2) {
   const text = question.toLowerCase();
+  if (OUTSIDE.test(text) && !OURS.test(text)) return [];
   const all = words(question);
   const asked = [...new Set(all.filter((w) => !w.empty).map((w) => spell(w.stem)))].map((w) => ({ w, rare: rare(w) }));
   // "how" and "what" decide only between pages that already fit.

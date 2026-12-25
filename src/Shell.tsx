@@ -8,7 +8,7 @@ import { Desktop } from "./Desktop";
 import { Phone } from "./Phone";
 import { me } from "./profile";
 import { Spotlight } from "./Spotlight";
-import { notify, open, read, set, show, useStore, write } from "./store";
+import { get, notify, open, read, set, show, useStore, write } from "./store";
 import { Icon, usePhone } from "./ui";
 import { fetchApp } from "./View";
 import { roomForTwo } from "./Window";
@@ -29,7 +29,9 @@ export function Shell() {
     idle(() => void fetchApp("ai"));
     if (read("met", false)) return;
     write("met", true);
-    const hello = setTimeout(() => notify(`${me.short} AI`, `Hi! Ask me anything about ${me.short}'s projects, or say "play music".`, "ai"), 2500);
+    const hello = setTimeout(() => {
+      if (!get().wins.some((w) => w.id === "ai")) notify(`${me.short} AI`, `Hi! Ask me anything about ${me.short}'s projects, or say "play music".`, "ai");
+    }, 2500);
     return () => clearTimeout(hello);
   }, []);
 
@@ -46,12 +48,14 @@ export function Shell() {
   }, [locked]);
 
   return (
-    <div class="shell" inert={locked}>
-      {phone ? <Phone /> : <Desktop />}
-      {panel === "spotlight" && <Spotlight />}
-      <Toast />
+    <>
+      <div class="shell" inert={locked}>
+        {phone ? <Phone /> : <Desktop />}
+        {panel === "spotlight" && <Spotlight />}
+        <Toast />
+      </div>
       <Power />
-    </div>
+    </>
   );
 }
 

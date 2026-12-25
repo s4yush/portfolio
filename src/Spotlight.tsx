@@ -6,7 +6,7 @@ import { solve } from "./maths";
 import { me } from "./profile";
 import { play } from "./player";
 import { songs } from "./songs";
-import { browse, open, set, show } from "./store";
+import { browse, open, set, show, top } from "./store";
 import { Icon, Line } from "./ui";
 
 type Hit = { icon: string; name: string; kind: string; run: () => void };
@@ -36,7 +36,11 @@ export function Spotlight() {
   useEffect(() => {
     const before = document.activeElement as HTMLElement | null;
     input.current!.focus();
-    return () => before?.focus?.();
+    // Go back to where the cursor was, unless another window has come to the front.
+    return () => {
+      const home = before?.closest(".window");
+      if (!home || home.classList.contains(`app-${top()?.id}`)) before?.focus?.();
+    };
   }, []);
   useEffect(() => document.querySelector(".spotlight .at")?.scrollIntoView({ block: "nearest" }), [at]);
 

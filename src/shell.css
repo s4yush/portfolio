@@ -77,6 +77,8 @@ button:disabled { opacity: 0.45; cursor: default; }
 .degrees { font-size: 40px; font-weight: 300; line-height: 1.15; }
 
 /* Dock */
+.desktop:has(.dock.left) .widgets { left: calc(var(--dock, 44px) + 44px); }
+.desktop:has(.dock.right) .files { right: calc(var(--dock, 44px) + 44px); }
 .dock { --icon: min(var(--dock, 44px), calc((100vw - 60px) / var(--n) - 10px)); position: fixed; z-index: 8000; border-radius: calc(var(--icon) * 0.45); display: flex; }
 .dock ul { display: flex; align-items: flex-end; padding: 0 8px; height: calc(var(--icon) + 20px); }
 .dock li { --size: calc(var(--icon) + var(--grow-by, 26px) * var(--grow, 0)); position: relative; padding: 0 5px 10px; }
@@ -183,7 +185,7 @@ button:disabled { opacity: 0.45; cursor: default; }
 .power { position: fixed; inset: 0; z-index: 9900; background: #000; color: #8a8a90; display: grid; place-content: center; justify-items: center; gap: 48px; animation: in 0.4s ease-out; }
 .power .icon { width: 84px; height: 84px; }
 .progress { width: 200px; height: 5px; border-radius: 9px; background: #333; overflow: hidden; }
-.progress::before { content: ""; display: block; height: 100%; background: #fff; border-radius: 9px; animation: load 2.4s cubic-bezier(0.4, 0.1, 0.5, 1) both; }
+.progress::before { content: ""; display: block; width: 100%; height: 100%; background: #fff; border-radius: 9px; animation: load 2.4s cubic-bezier(0.4, 0.1, 0.5, 1) both; }
 
 /* Phones */
 .phone { position: fixed; inset: 0; padding: calc(env(safe-area-inset-top) + 40px) 20px calc(env(safe-area-inset-bottom) + 14px); display: flex; flex-direction: column; gap: 22px; overflow: auto; transition: opacity 0.25s, transform 0.3s cubic-bezier(0.2, 0.8, 0.3, 1); }
@@ -208,6 +210,7 @@ button:disabled { opacity: 0.45; cursor: default; }
 @media (max-width: 720px) {
   input, textarea { font-size: 16px !important; } /* iPhones zoom in on smaller fields */
   .veil { padding-top: 12vh; }
+  .toast { width: auto; left: 12px; }
   .island { top: calc(env(safe-area-inset-top) + 6px); }
   .phone-app ~ .island, .island:has(~ .phone-app) { top: auto; bottom: calc(env(safe-area-inset-bottom) + 84px); }
 }

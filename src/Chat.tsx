@@ -13,6 +13,7 @@ export function Chat(props: { thread: string; group?: string; ideas?: string[]; 
   const [text, setText] = useState("");
   const [ear, setEar] = useState<(() => void) | null>(null);
   const list = useRef<HTMLDivElement>(null);
+  const field = useRef<HTMLInputElement>(null);
   const lines = chats[props.thread] ?? [];
   const busy = thinking === props.thread;
   const last = lines.at(-1);
@@ -20,6 +21,8 @@ export function Chat(props: { thread: string; group?: string; ideas?: string[]; 
   useEffect(() => {
     list.current!.scrollTop = list.current!.scrollHeight;
   }, [lines, busy]);
+  // Not on phones, where the keyboard would cover half of the screen.
+  useEffect(() => void (matchMedia("(pointer: fine)").matches && field.current!.focus({ preventScroll: true })), []);
   const stopEar = useRef(ear);
   stopEar.current = ear;
   useEffect(() => () => stopEar.current?.(), []);
@@ -58,7 +61,7 @@ export function Chat(props: { thread: string; group?: string; ideas?: string[]; 
         )}
       </div>
       <form onSubmit={(e) => (e.preventDefault(), ask(text))}>
-        <input value={text} onInput={(e) => setText(e.currentTarget.value)} placeholder={ear ? "Listening…" : "Ask anything"} aria-label="Message" autocomplete="off" maxLength={600} />
+        <input ref={field} value={text} onInput={(e) => setText(e.currentTarget.value)} placeholder={ear ? "Listening…" : "Ask anything"} aria-label="Message" autocomplete="off" maxLength={600} />
         {canListen && <button type="button" onClick={talk} aria-pressed={!!ear} aria-label="Speak"><Line d="mic" /></button>}
         <button class="main" disabled={!text.trim() || !!thinking} aria-label="Send"><Line d="up" /></button>
       </form>

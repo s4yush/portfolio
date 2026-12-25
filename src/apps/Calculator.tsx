@@ -1,4 +1,4 @@
-import { useState } from "preact/hooks";
+import { useEffect, useRef, useState } from "preact/hooks";
 import { solve } from "../maths";
 
 const KEYS = ["C", "( )", "%", "÷", "7", "8", "9", "×", "4", "5", "6", "−", "1", "2", "3", "+", "0", ".", "⌫", "="];
@@ -9,6 +9,8 @@ export default function Calculator() {
   const [text, setText] = useState("");
   const [past, setPast] = useState("");
   const value = solve(plain(text));
+  const pad = useRef<HTMLDivElement>(null);
+  useEffect(() => pad.current!.focus({ preventScroll: true }), []);
 
   const press = (key: string) => {
     if (key === "C") return setText(""), setPast("");
@@ -33,7 +35,7 @@ export default function Calculator() {
     e.preventDefault();
   };
   return (
-    <div class="calculator" tabIndex={0} ref={(el) => void (el && !el.contains(document.activeElement) && el.focus({ preventScroll: true }))} onKeyDown={type}>
+    <div class="calculator" tabIndex={0} ref={pad} onKeyDown={type}>
       <output>
         <small>{past || (value !== undefined && /[^\d.]/.test(text) ? value : "")}</small>
         <span>{text || "0"}</span>

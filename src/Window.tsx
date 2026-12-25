@@ -87,7 +87,12 @@ export function Window({ app, win, front }: { app: App; win: Win; front: boolean
   }, [win.min, win.max]);
 
   useEffect(() => {
-    const run = () => put((before.current.max ? room() : (box.current = fit(box.current!))));
+    // When the browser gets smaller, the whole window moves back onto the screen.
+    const run = () => {
+      const b = fit(box.current!);
+      box.current = { ...b, x: clamp(b.x, 8, innerWidth - b.w - 8), y: clamp(b.y, BAR + 4, innerHeight - b.h - 8) };
+      put(before.current.max ? room() : box.current);
+    };
     addEventListener("resize", run);
     return () => removeEventListener("resize", run);
   }, []);
