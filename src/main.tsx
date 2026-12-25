@@ -1,51 +1,37 @@
-import { render } from "preact";
+import { render, type ComponentType } from "preact";
 import { useEffect, useState } from "preact/hooks";
 import "./styles.css";
-import { apps } from "./apps";
-import { lock, open, spotlight, useStore } from "./store";
-import { isWide, usePhone } from "./ui";
 import { Lock } from "./Lock";
-import { Desktop } from "./Desktop";
-import { Phone } from "./Phone";
-import { Spotlight } from "./Spotlight";
+import { set, useStore } from "./store";
 
-// A link such as /#projects opens that app straight away.
-const linked = apps.find((a) => a.id === location.hash.slice(1));
-if (linked) lock(false);
+// The lock screen is all that loads first. The desktop follows as soon as that is on the screen.
+const linked = location.hash.length > 1;
+if (linked) set({ locked: false });
 
 function App() {
-  const { locked, spotlight: searching } = useStore();
-  const phone = usePhone();
-  const [first, setFirst] = useState(true);
+  const { locked } = useStore("locked");
+  const [Shell, setShell] = useState<ComponentType>();
+  const [used, setUsed] = useState(linked);
+  const [cover, setCover] = useState(!linked);
 
   useEffect(() => {
-    if (locked || !first) return;
-    setFirst(false);
-    if (linked) open(linked.id);
-    else if (!phone) {
-      if (isWide()) open("projects");
-      open("about");
-    }
-  }, [locked]);
-
+    const load = () => import("./Shell").then((m) => setShell(() => m.Shell), () => location.reload());
+    requestAnimationFrame(() => setTimeout(load));
+  }, []);
+  // The desktop stays alive below the lock screen, so windows are still there afterwards.
   useEffect(() => {
-    const keys = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && (e.key.toLowerCase() === "k" || e.code === "Space")) {
-        e.preventDefault();
-        spotlight(!searching);
-      }
-      if (e.key === "Escape") spotlight(false);
-    };
-    if (locked) return;
-    addEventListener("keydown", keys);
-    return () => removeEventListener("keydown", keys);
-  }, [locked, searching]);
+    if (locked) return setCover(true);
+    if (!Shell) return;
+    setUsed(true);
+    const timer = setTimeout(() => setCover(false), 500);
+    return () => clearTimeout(timer);
+  }, [locked, Shell]);
 
-  if (locked) return <Lock />;
   return (
     <>
-      {phone ? <Phone /> : <Desktop />}
-      {searching && <Spotlight />}
+      {Shell && used && <Shell />}
+      {(cover || locked) && <Lock leaving={!locked && !!Shell} />}
+      <div class="dim" />
     </>
   );
 }

@@ -18,9 +18,3 @@ export const walls = [
   { id: "tahoe", name: "Tahoe", light: [tahoeLight, tahoeLightM], dark: [tahoeDark, tahoeDarkM], thumb: tahoeLightT },
   { id: "ventura", name: "Ventura", light: [venturaLight, venturaLightM], dark: [venturaDark, venturaDarkM], thumb: venturaLightT },
 ];
-
-const byName = (files: Record<string, string>) =>
-  Object.fromEntries(Object.entries(files).map(([path, url]) => [path.split("/").pop()!.split(".")[0], url]));
-
-export const icons = byName(import.meta.glob("./assets/icons/*", { eager: true, import: "default" }));
-export const shots = byName(import.meta.glob("./assets/shots/*", { eager: true, import: "default" }));
