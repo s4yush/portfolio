@@ -1,42 +1,38 @@
+# macOS Portfolio
 
-# macOS Tahoe Portfolio
+A macOS-style desktop that runs in your browser: windows, a Dock, search, a Terminal and Siri. On a phone it turns into a home screen.
 
+**[Open the site](https://portfolio-s4yush.vercel.app)**
 
-[![Architecture diagram of s4yush/portfolio](https://gitdiagram.com/s4yush/portfolio/diagram.png)](https://gitdiagram.com/s4yush/portfolio?utm_source=readme&utm_medium=picture)
+I've never owned a MacBook. But I've always been kind of obsessed with how macOS looks and feels, the way everything just... flows. So at some point I stopped wishing and started building.
 
-[![Architecture diagram](https://gitdiagram.com/diagram-badge.svg)](https://gitdiagram.com/s4yush/portfolio?utm_source=readme&utm_medium=badge)
+| Desktop | Phone |
+| --- | --- |
+| <img src="docs/desktop.jpg" alt="The desktop with the About Me and Projects windows open"> | <img src="docs/phone.jpg" width="190" alt="The home screen on a phone"> |
 
-**Source code:** [github.com/s4yush/macOS-Portfolio](https://github.com/s4yush/portfolio)
+## Fast on purpose
 
-I've never owned a MacBook. But I've always been kind of obsessed with how macOS looks and feels — the way everything just... flows. So at some point I stopped wishing and started building.
+The first screen is about 150 KB on a computer and 70 KB on a phone, pictures included. There is one runtime package, [Preact](https://preactjs.com/), and no web fonts.
 
-This is my attempt at recreating that experience on the web — the Liquid Glass surfaces, the soft animations, the little details that make Apple's design so satisfying. It's not a clone, more like a love letter to a design language I genuinely admire.
-
-Built with [React](https://reactjs.org/), [Zustand](https://zustand-demo.pmnd.rs/), [UnoCSS](https://uno.antfu.me/), [TypeScript](https://www.typescriptlang.org/), and [Vite](https://vitejs.dev/).
-
-&nbsp;
-
-## Little Previews
-
-<img width="1583" height="883" alt="image" src="https://github.com/user-attachments/assets/1ff2961d-316a-4a86-be16-4754c42badc3" />
-<img width="1597" height="883" alt="Screenshot from 2026-06-11 16-49-36" src="https://github.com/user-attachments/assets/bbfe9948-cead-49e0-95ab-8cc3b17c46b1" />
-
-&nbsp;
-
-## Usage
+## Run it
 
 ```bash
 pnpm install
-pnpm dev      # dev server with hot reloading
-pnpm build    # production build → dist/
+pnpm dev      # opens a local copy that reloads when you save
+pnpm build    # checks the types and writes the site to dist/
 ```
 
-&nbsp;
+## Change it
+
+| What | Where |
+| --- | --- |
+| Name, about text, skills, projects, links | `src/profile.js` |
+| Apps in the Dock | `src/apps.tsx` |
+| Colours and layout | `src/styles.css` |
+| Resume | `resume.html`, then print it to `public/resume.pdf` |
+
+Siri answers common questions by itself. For everything else it can ask a small language model on [Groq](https://console.groq.com): set `GROQ_API_KEY` in the Vercel project. The key stays on the server.
 
 ## Credits
 
-- [macOS Tahoe 26](https://www.apple.com/newsroom/2025/06/macos-tahoe-26-makes-the-mac-more-capable-productive-and-intelligent-than-ever/)
-- [iOS 26](https://support.apple.com/en-us/123075)
-  
-
-
+The look follows Apple's macOS Tahoe. The app icons and wallpapers belong to their owners.

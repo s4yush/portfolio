@@ -1,33 +1,39 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
-    <meta name="description" content="Suyash's portfolio — built with macOS 26 Tahoe Liquid Glass design." />
-
-    <link rel="icon" href="/logo/favicon.ico" />
-    <link rel="apple-touch-icon" href="/logo/favicon.ico" />
-    <link rel="preload" as="image" type="image/webp" href="/wallpapers/DefaultAerial_Tahoe_Beach.webp" fetchpriority="high" />
-    <link rel="manifest" href="/manifest.json" />
-
-    <title>Suyash Singh — macOS 26 Portfolio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Suyash Singh</title>
+    <meta name="description" content="Suyash Singh, first-year B.Tech CSE student. DSA, logic building and projects like CodeSphere, on a desktop that runs in your browser." />
+    <meta name="author" content="Suyash Singh" />
+    <meta name="theme-color" content="#1c62a8" />
+    <meta property="og:title" content="Suyash Singh" />
+    <meta property="og:description" content="First-year B.Tech CSE student. DSA, logic building and projects like CodeSphere." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://portfolio-s4yush.vercel.app/" />
+    <meta property="og:image" content="https://portfolio-s4yush.vercel.app/og.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script>
+      // Set the theme before the first paint, so a dark page never flashes white.
+      try {
+        var theme = localStorage.theme;
+        if (theme === "dark" || (theme !== "light" && matchMedia("(prefers-color-scheme: dark)").matches))
+          document.documentElement.classList.add("dark");
+      } catch (e) {}
+    </script>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/index.tsx"></script>
-
-    <script
-      async
-      src="https://www.googletagmanager.com/gtag/js?id=G-DSL4Z03NFE"
-    ></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag("js", new Date());
-      gtag("config", "G-DSL4Z03NFE");
-    </script>
+    <picture id="wall">
+      <source media="(max-width: 720px)" srcset="/src/assets/wallpapers/beach-m.avif" />
+      <img src="/src/assets/wallpapers/beach.avif" alt="" fetchpriority="high" />
+    </picture>
+    <div id="app"></div>
+    <noscript>
+      <h1>Suyash Singh</h1>
+      <p>First-year B.Tech CSE student.</p>
+      <p><a href="https://github.com/s4yush">GitHub</a> · <a href="https://31-187-64-179.sslip.io">CodeSphere</a> · <a href="/resume.pdf">Resume</a></p>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
