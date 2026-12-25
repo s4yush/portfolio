@@ -7,7 +7,7 @@ const list = (p) => `- **${p.name}:** ${p.about} Built with ${p.tech.join(", ")}
 
 export const pages = [
   {
-    id: "about", group: "Suyash", title: "About Suyash", keys: "suyash singh who student college bio introduction person owner maker resume",
+    id: "about", group: "Suyash", title: "About Suyash", keys: "suyash singh who student class college bio introduction person owner maker resume",
     text: `${me.bio}\n\nSuyash works with ${me.skills.join(", ")}, and learns best by making things that people can open and use.\n\nThe code is on [GitHub](${me.github}), and there is a one-page [resume](${me.resume}).`,
   },
   {
@@ -15,7 +15,7 @@ export const pages = [
     text: `Suyash works with **${me.skills.join(", ")}**.\n\n- **Go and PostgreSQL:** the API of CodeSphere\n- **React:** the website of CodeSphere\n- **TypeScript:** this portfolio\n- **Python:** the script that draws the GitHub profile\n\nRight now the focus is on DSA and logic building.`,
   },
   {
-    id: "contact", group: "Suyash", title: "Contact", keys: "suyash contact talk collaborate github link issue",
+    id: "contact", group: "Suyash", title: "Contact", keys: "suyash contact talk collaborate github link issue phone number",
     text: `You reach Suyash on [GitHub](${me.github}). You can also write a message in the **Mail** app here. It opens as a GitHub issue that you check before you send it.`,
   },
   {
@@ -23,13 +23,13 @@ export const pages = [
     text: `Suyash has three public projects:\n\n${projects.map(list).join("\n")}`,
   },
   {
-    id: "github-stats", group: "Suyash", title: "GitHub in pictures", keys: "suyash github stats contribution commit activity trophy trophies graph picture",
+    id: "github-stats", group: "Suyash", title: "GitHub in pictures", keys: "suyash github stats star contribution commit activity trophy trophies graph picture",
     text: `These pictures are redrawn from real numbers every day.\n\n![Contributions in the last year](https://raw.githubusercontent.com/s4yush/s4yush/main/assets/contributions-light.svg)\n\n![Languages and commits](https://raw.githubusercontent.com/s4yush/s4yush/main/assets/metrics-light.svg)\n\n![Trophies](https://raw.githubusercontent.com/s4yush/s4yush/main/assets/trophies-light.svg)`,
   },
 
   {
-    id: "cs", group: "CodeSphere", title: "What CodeSphere is", keys: "codesphere leetcode practice overview link address url",
-    text: `CodeSphere is a LeetCode-style website for practising coding questions. You write code in the browser in seven languages, and it is checked against hidden tests in seconds.\n\nIt has a roadmap, timed mock tests, discussions, streaks, profiles and a leaderboard. Everyone can read the questions without an account.\n\n[Open CodeSphere](${cs.live}) · [Read the code](${cs.code})`,
+    id: "cs", group: "CodeSphere", title: "What CodeSphere is", keys: "codesphere leetcode practice overview link address url free cost",
+    text: `CodeSphere is a LeetCode-style website for practising coding questions. You write code in the browser in seven languages, and it is checked against hidden tests in seconds.\n\nIt has a roadmap, timed mock tests, discussions, streaks, profiles and a leaderboard. It is free, and everyone can read the questions without an account.\n\n[Open CodeSphere](${cs.live}) · [Read the code](${cs.code})`,
   },
   {
     id: "cs-features", group: "CodeSphere", title: "Features", keys: "codesphere feature offer special discuss discussion comment vote search editorial hint bookmark note stopwatch dark",
@@ -49,10 +49,10 @@ export const pages = [
   },
   {
     id: "cs-points", group: "CodeSphere", title: "Points, badges and streaks", keys: "codesphere point rank badge streak earn easy medium hard country",
-    text: `**Points:** an easy question gives 10, a medium one 20 and a hard one 30. Each question counts once. The leaderboard ranks people by these points for the week, the month or all time.\n\n**Badges:** first solve, 10, 50 and 100 solved, a hard question solved, and streaks of 7 and 30 days.\n\n**Streak:** the days in a row with at least one submission. Today does not break it before the day is over.`,
+    text: `**Points:** an easy question gives 10, a medium one 20 and a hard one 30. Each question counts once. The leaderboard ranks people by these points for the week, the month or all time.\n\n**Badges:** first solve, 10, 50 and 100 solved, a hard question solved, and streaks of 7 and 30 days.\n\n**Streak:** the days in a row with at least one submission. It brings badges, not points. Today does not break it before the day is over.`,
   },
   {
-    id: "cs-roadmap", group: "CodeSphere", title: "Roadmap", keys: "codesphere roadmap topic path dsa order learn start",
+    id: "cs-roadmap", group: "CodeSphere", title: "Roadmap", keys: "codesphere roadmap topic path dsa learn start where",
     text: `The roadmap goes from the first program to the hard topics:\n\n1. Programming basics\n2. Arrays and hashing\n3. Strings\n4. Sorting\n5. Two pointers and sliding window\n6. Binary search\n7. Stacks and queues\n8. Recursion and backtracking\n9. Trees and heaps\n10. Graphs\n11. Greedy\n12. Dynamic programming\n13. Bits and number theory\n\nA question joins a topic through its tags.`,
   },
   {
@@ -64,8 +64,8 @@ export const pages = [
     text: `An admin can add questions in the **Admin** area: the text, tags, hints, an editorial, sample tests and hidden tests. After saving, the admin's own solution can be run against all tests to check them.\n\nUp to 100 questions at a time can be imported as JSON. The same area has users, discussions, a report for each question and page views.`,
   },
   {
-    id: "cs-accounts", group: "CodeSphere", title: "Accounts and profiles", keys: "codesphere account google password profile username photo country public",
-    text: `You can sign up on CodeSphere by email or with Google, which passes on only the email address. A profile can show a photo, a name, a country flag, a company or school, links, badges and a year of activity. You can also turn the public profile off.`,
+    id: "cs-accounts", group: "CodeSphere", title: "Accounts and profiles", keys: "codesphere account google password forgot email profile username photo country public",
+    text: `You can create an account on CodeSphere by email or with Google, which passes on only the email address. A profile can show a photo, a name, a country flag, a company or school, links, badges and a year of activity. You can also turn the public profile off.\n\n**Forgotten password:** the live site cannot send emails yet. If you signed up with a Gmail address, press **Continue with Google** on the log in page and set a new password in the settings.`,
   },
   {
     id: "cs-architecture", group: "CodeSphere", title: "Architecture", keys: "codesphere architecture stack technology build react go postgresql docker backend frontend database api server caddy nginx monaco editor design system",
@@ -84,7 +84,7 @@ export const pages = [
     text: `GitHub Actions works on every push to CodeSphere. It runs the Go tests, builds the website, looks for known security holes in all packages, searches for leaked secrets, and builds and starts both images once.\n\nA release is a tag such as \`v1.0.1\`. GitHub then runs all checks again, publishes the images and writes the release.`,
   },
   {
-    id: "cs-install", group: "CodeSphere", title: "Run your own copy", keys: "codesphere install host own copy self server vps linux clone backup vercel requirement",
+    id: "cs-install", group: "CodeSphere", title: "Run your own copy", keys: "codesphere install host own copy self server big laptop computer pc vps linux clone backup vercel requirement",
     text: `CodeSphere can run on your own Linux server with 2 CPUs, 4 GB of memory and 30 GB of disk:\n\n\`\`\`\ngit clone https://github.com/s4yush/codesphere.git\ncd codesphere\nsudo bash scripts/setup-vps.sh\n\`\`\`\n\nThe script installs Docker, asks for your domain, creates the passwords and starts everything with HTTPS. Use a server that holds nothing else, because the API controls Docker. The website alone can also live on Vercel.`,
   },
   {
@@ -93,11 +93,11 @@ export const pages = [
   },
 
   {
-    id: "site", group: "This portfolio", title: "About this portfolio", keys: "portfolio site desktop macos mac overview",
+    id: "site", group: "This portfolio", title: "About this portfolio", keys: "portfolio site desktop macos mac overview phone",
     text: `This portfolio is a macOS-style desktop that runs in your browser. It has windows you can move, resize and minimise, a Dock, Launchpad, Spotlight, Control Center, notifications and more than twenty apps. On a phone it becomes a home screen.\n\nIt shows how close a browser can come to the look and feel of macOS without heavy tools.\n\n[Read the code](${site.code})`,
   },
   {
-    id: "site-stack", group: "This portfolio", title: "How this site is built", keys: "portfolio site build stack technology preact typescript vite framework library",
+    id: "site-stack", group: "This portfolio", title: "How this site is built", keys: "portfolio site build stack technology language preact typescript vite framework library",
     text: `The portfolio is written in **TypeScript** with **Preact**, a tiny version of React, and built with **Vite**. Preact is the only package that reaches your browser, because it does the same job as React with much less code.\n\nWindows, animations, the Markdown reader, the music and the search are all own code. One small store holds what is open, and every app is a separate file.`,
   },
   {
@@ -105,11 +105,11 @@ export const pages = [
     text: `- The first screen needs about 150 KB on a computer and 70 KB on a phone, pictures included. The version before needed 1.3 MB.\n- Each app is downloaded when you open it, or when the pointer touches its icon\n- Pictures are AVIF files, and phones get smaller ones\n- There are no web fonts`,
   },
   {
-    id: "site-windows", group: "This portfolio", title: "Windows and the Dock", keys: "portfolio site window dock move drag resize minimise maximise snap animation",
-    text: `Dragging a window changes the position of one element, and nothing else is drawn again. That keeps it smooth, even with many windows open.\n\n- Pull a window to the left or right edge and it fills that half. Pull it to the top and it fills the screen.\n- Double-click the title bar to make it big or small again\n- The yellow button sends it into the Dock\n- Size, place and growth of the Dock are in **Settings**`,
+    id: "site-windows", group: "This portfolio", title: "Windows, Dock and wallpaper", keys: "portfolio site window dock wallpaper theme colour move drag resize minimise maximise snap animation",
+    text: `Dragging a window changes the position of one element, and nothing else is drawn again. That keeps it smooth, even with many windows open.\n\n- Pull a window to the left or right edge and it fills that half. Pull it to the top and it fills the screen.\n- Double-click the title bar to make it big or small again\n- The yellow button sends it into the Dock\n- The Dock, the wallpaper, the colour and dark mode are in **Settings**. A right-click on the desktop also changes the wallpaper.`,
   },
   {
-    id: "site-ai", group: "This portfolio", title: "How the AI works", keys: "ai model who you answer voice speak listen microphone intelligence",
+    id: "site-ai", group: "This portfolio", title: "How the AI works", keys: "ai model who you answer voice speak talk listen microphone intelligence",
     text: `I'm Suyash AI. When you ask something, I first look up the matching notes about the projects. Then a language model, **gpt-oss-120b on Groq**, writes the answer from them. A smaller model steps in when the big one is busy, and without any model I answer straight from my notes.\n\nI can also work the desktop: open apps, play music, change the theme or the volume, set a timer, and listen when you press the microphone.`,
   },
   {
@@ -117,7 +117,7 @@ export const pages = [
     text: `The **Music** app plays Suyash's own album: *First Commit*, *Night Build*, *All Tests Green* and *Merge at Sunrise*. There are no audio files. The browser plays every note itself with the Web Audio API, so a song costs no download.\n\nThe **Spotify** app has the official player for playlists, and any Spotify link you paste.`,
   },
   {
-    id: "site-apps", group: "This portfolio", title: "Apps and shortcuts", keys: "portfolio site app list shortcut key spotlight launchpad help command many",
+    id: "site-apps", group: "This portfolio", title: "Apps and shortcuts", keys: "portfolio site app list shortcut key search spotlight launchpad help command many",
     text: `**Work:** Finder, Projects, App Store, Terminal, VS Code, Safari, Typora, Notes, Bear\n**Talk:** Suyash AI, Messages, Mail, FaceTime\n**Fun:** Music, Spotify, YouTube, Photos\n**Tools:** Maps, Clock, Calculator, Settings\n\n- **Ctrl or ⌘ + K** opens the search\n- **Double-click** a title bar to make a window big\n- **Right-click** the desktop for a menu\n- Type **help** in the Terminal`,
   },
   {
@@ -143,16 +143,16 @@ export const pages = [
 const SAME = {};
 for (const [word, others] of Object.entries({
   who: "kaun kon kisne kiski kiska", when: "kab", own: "apna apne apni", suyash: "his him",
-  build: "built made make making create created creating creator develop developed developer banaya banayi banaye banata banate bana bani bnaya bnayi bna",
-  run: "running execute executed execution chalta chalti chalte",
+  build: "built made make making create created creating creator develop developed developer banaya banayi banaye banata banate bana bani banana banaun banau banao bnaya bnayi bnaye bna",
+  run: "running execute executed execution chalta chalti chalte chalega chalegi chalana chalata chalaye chalau chalate chalao", open: "khole kholu kholna kholo khul khulta khulti khulna",
   language: "bhasha", music: "song gaana gana gaane album track", skill: "expertise aata aati aate jaanta", project: "projects",
-  security: "secure safe safely safety surakshit hack hacked protect protected", fast: "speed quick quickly tez jaldi performance load loading smooth smoothly",
-  site: "website webpage web", learn: "sikhna seekhna sikhu study padhna", start: "begin beginner beginning shuru shuruat",
-  install: "setup", host: "hosting hosted deploy deployed deployment lagaye lagana", account: "login signup signin sign log register",
-  contact: "reach message mail email hire sampark baat linkedin instagram phone number", question: "problem problems sawal sawaal",
+  security: "secure safe safely safety surakshit hack hacked protect protected", fast: "speed quick quickly tez jaldi turant performance load loading smooth smoothly",
+  site: "website webpage web", learn: "learning sikhna seekhna sikhu seekhu sikhe seekhe sikh seekh sikhta seekhta study padhna", start: "begin beginner beginning shuru shuruat",
+  install: "setup", host: "hosting hosted deploy deployed deployment", account: "login signup signin sign log register id",
+  talk: "baat chat", where: "kahan kaha", big: "bada badi bade", contact: "reach message hire sampark linkedin instagram whatsapp", email: "mail gmail", phone: "mobile smartphone tablet iphone android call", question: "problem problems sawal sawaal",
   app: "application applications", model: "llm gpt chatgpt groq", ai: "assistant bot chatbot siri", shortcut: "keyboard", key: "keys",
-  rank: "ranking ranked leaderboard position", point: "score", privacy: "private track tracking tracked cookie cookies spy", student: "btech cse year university",
-  release: "version versions update updated changelog latest", folder: "file files directory", picture: "photo photos image images",
+  rank: "ranking ranked leaderboard position", break: "breaks broken toot toota tooti tootegi tutega", forgot: "forget forgotten bhool bhul bhoola reset recover", point: "score marks", privacy: "private track tracking tracked cookie cookies spy", student: "btech cse year university class branch semester",
+  release: "version versions update updated changelog latest", folder: "file files directory", picture: "photo photos image images pic pics dp avatar", wallpaper: "background", theme: "themes", colour: "color colors colours", free: "paid price cost muft paise charge",
   database: "db postgres", stack: "tech", college: "school", technology: "technologies", practice: "practise practising practicing",
 }))
   for (const other of others.split(" ")) SAME[other] = word;
@@ -163,7 +163,12 @@ const EMPTY = new Set(
   i you me my your we us our he she they them do does did can could with how what whats which why where who tell show give explain please about know want need like get got any some more much just all
   use uses used using work works working happen happens press click
   ka ki ke hai hain h ho hu hun ko se mein me mai main kya ye yeh yah wo woh kaise kaisa kaisi batao bata btao do de dena aur bhi ne par pe kar karo karu karta karte karna krna hota hoti hote
-  sakta sakte sakti toh to bhai yaar kuch koi kaunsa kaunsi kaunse kitna kitne kitni iska iske isko uska uske tum aap mera mere mujhe bare baare`.split(/\s+/),
+  sakta sakte sakti toh to bhai yaar kuch koi kaunsa kaunsi kaunse kitna kitne kitni iska iske isko uska uske tum aap mera mere mujhe bare baare
+  when kahan kaha yahan yaha wahan waha kyu kyun kyon konsa konsi konse kis kisi jo jab tab agar lekin ya tak na nahi nhi haan ha ji please plz bro sir ek khud isme usme
+  jaye jaaye jau jana jaana jata jati jate gaya gayi gaye aaye aaya aayi aau aana ana raha rahe rahi rha rhe rhi tha thi hoga hogi honge hua hui hue kiya kiye kare karen karein karun krke karke
+  le lo lena liye liya diya diye dete deta deti mil mile milega milegi milenge milta milte milti wala wale wali aisa aise aisi itna itni itne jitna bahut bohot zyada jyada thoda accha acha sahi
+  sab sabhi sirf bas phir fir abhi aaj aajkal upar uper neeche niche saath laga lage lagi lagaya lagaye lagana lagau lagta bada badi bade chahiye chahie chaiye kaam apka apki apke aapka aapki aapke
+  tera teri tumhara hum ham hamara badhaye badhana badhau pata batana bataiye bolo`.split(/\s+/),
 );
 
 // Questions about the rest of the world, unless they name a project too.
@@ -205,7 +210,8 @@ const spell = (w) =>
   w.length < 6 || known.includes(w) ? w : (known.find((k) => k[0] === w[0] && Math.abs(k.length - w.length) < 3 && apart(k, w) <= (w.length > 7 ? 2 : 1)) ?? w);
 
 // The pages that fit a question best, with how well they fit. "group" is the project the talk is about, "pull" how much that counts.
-export function find(question, count = 3, group = "", pull = 2) {
+// "least" is how well a page has to fit. The language model gets weaker ones too, because it can tell by itself what helps.
+export function find(question, count = 3, group = "", pull = 2, least = 1.3) {
   const text = question.toLowerCase();
   if (OUTSIDE.test(text) && !OURS.test(text)) return [];
   const all = words(question);
@@ -222,7 +228,7 @@ export function find(question, count = 3, group = "", pull = 2) {
       const share = hit.reduce((sum, a) => sum + a.rare, 0) / total;
       return { page, score: (fit * share) / Math.sqrt(asked.length) + (page.group === group ? pull * share : 0) };
     })
-    .filter((x) => x.score > 1.3)
+    .filter((x) => x.score > least)
     .sort((a, b) => b.score - a.score)
     .slice(0, count);
 }
