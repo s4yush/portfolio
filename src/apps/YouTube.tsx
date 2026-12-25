@@ -1,6 +1,6 @@
 import { useState } from "preact/hooks";
 import { videos } from "../profile";
-import { Out } from "../ui";
+import { Frame, Out } from "../ui";
 
 const LINK = /(?:youtu\.be\/|[?&]v=|\/(?:shorts|embed|live)\/)([\w-]{11})/;
 
@@ -23,7 +23,7 @@ export default function YouTube() {
       </form>
       {at ? (
         <>
-          <iframe src={`https://www.youtube-nocookie.com/embed/${at}?autoplay=1`} title="YouTube video" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowFullScreen />
+          <Frame key={at} name="the video" src={`https://www.youtube-nocookie.com/embed/${at}?autoplay=1`} title="YouTube video" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowFullScreen />
           <p class="soft"><Out href={`https://www.youtube.com/watch?v=${at}`}>Open on YouTube</Out></p>
         </>
       ) : (

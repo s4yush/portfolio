@@ -1,4 +1,4 @@
-import type { ComponentChildren } from "preact";
+import type { ComponentChildren, ComponentProps } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
 
 const names = (files: Record<string, string>) =>
@@ -58,6 +58,17 @@ export const Icon = ({ id }: { id: string }) =>
 export const Out = (props: { href: string; class?: string; title?: string; children: ComponentChildren }) => (
   <a target="_blank" rel="noreferrer" {...props} />
 );
+
+// A page from another site. These take seconds, so a note waits behind the page until the page covers it.
+export function Frame({ name, wait = 5000, ...page }: { name: string; wait?: number } & ComponentProps<"iframe">) {
+  const [ready, setReady] = useState(false);
+  return (
+    <div class={`frame ${ready ? "ready" : ""}`}>
+      {!ready && <p role="status"><i />Loading {name}…</p>}
+      <iframe {...page} onLoad={() => setTimeout(() => setReady(true), wait)} />
+    </div>
+  );
+}
 
 // The layout most apps share. In a narrow window or on a phone the list moves to the top.
 export function Split(props: {

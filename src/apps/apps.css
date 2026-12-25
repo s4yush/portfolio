@@ -187,26 +187,33 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border: 0; bo
 .paste input, .youtube input, .safari input, .maps input { min-width: 0; padding: 6px 12px; border-radius: 9px; background: var(--fill); font-size: 13px; }
 .split > nav .paste small, .youtube small { padding: 0 4px; color: var(--link); }
 .player { height: 100%; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
-.player iframe { flex: 1; min-height: 152px; width: 100%; border-radius: 12px; }
-.player p { font-size: 12px; }
+.player .frame { min-height: 152px; border-radius: 12px; }
+.player > p { font-size: 12px; }
 .player a, .youtube p a, .safari > p a { color: var(--link); text-decoration: underline; text-underline-offset: 2px; }
 .youtube { height: 100%; display: flex; flex-direction: column; }
 .youtube form, .safari form, .maps form { flex: none; display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--line); background: var(--side); font-size: 13px; }
 .youtube form button { padding: 5px 12px; border-radius: 8px; background: var(--fill); }
 .youtube input { flex: 1; }
-.youtube iframe { flex: 1; min-height: 200px; width: 100%; background: #000; }
-.youtube p { padding: 8px 14px; font-size: 13px; }
+.youtube .frame { min-height: 200px; background: #000; }
+.youtube > p { padding: 8px 14px; font-size: 13px; }
 .youtube ul { flex: 1; overflow: auto; padding: 16px; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 18px 16px; align-content: start; }
 .youtube li button { width: 100%; display: grid; text-align: left; font-size: 13px; }
 .youtube li img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; margin-bottom: 7px; background: var(--fill); }
 .youtube li strong { font-size: 14px; line-height: 1.3; }
+
+/* Pages from other sites */
+.frame { flex: 1; position: relative; min-height: 0; overflow: hidden; }
+.frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; }
+.frame p { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--soft); font-size: 13px; }
+.frame:not(.ready)::after { content: ""; position: absolute; inset: 0 0 auto; height: 2px; background: linear-gradient(90deg, transparent, var(--accent), transparent); animation: pass 1.4s linear infinite; pointer-events: none; }
+.frame p i { width: 18px; height: 18px; border: 2px solid var(--line); border-top-color: var(--soft); border-radius: 50%; animation: turn 0.8s linear infinite; }
 
 /* Safari, Maps and VS Code */
 .safari, .maps { height: 100%; display: flex; flex-direction: column; }
 .safari form button, .safari form a { flex: none; padding: 6px; border-radius: 8px; }
 .safari form :is(button, a):not(:disabled):hover { background: var(--fill); }
 .safari input, .maps input { flex: 1; }
-.safari .fill, .maps .fill { flex: 1; min-height: 0; background: #fff; }
+.safari .ready iframe { background: #fff; }
 .safari > p { flex: none; padding: 5px 14px; font-size: 12px; }
 .start { flex: 1; overflow: auto; padding: 30px; }
 .start h2 { font-size: 17px; margin-bottom: 12px; }
@@ -377,4 +384,5 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border: 0; bo
 }
 @keyframes up { from { opacity: 0; transform: translateY(8px); } }
 @keyframes dot { from { opacity: 0.25; transform: translateY(2px); } }
+@keyframes pass { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
 @keyframes turn { to { transform: rotate(1turn); } }

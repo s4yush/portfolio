@@ -1,7 +1,7 @@
 import { useEffect, useState } from "preact/hooks";
 import { me, projects } from "../profile";
 import { set, setPref, useStore } from "../store";
-import { Icon, Line, Out } from "../ui";
+import { Frame, Icon, Line, Out } from "../ui";
 
 const own = [
   ...projects.map((p) => ({ icon: p.id, name: p.name, url: p.live || p.code })),
@@ -61,7 +61,7 @@ export default function Safari() {
       ) : (
         <>
           {/* Other sites may not take over this page. Chrome shows no PDF in a frame with these limits, so own files go without. */}
-          <iframe key={url} class="fill" src={url} title="Web page" sandbox={url.startsWith("/") ? undefined : "allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"} />
+          <Frame key={url} name="the page" wait={0} src={url} title="Web page" sandbox={url.startsWith("/") ? undefined : "allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"} />
           <p class="soft">Page stays empty? Some sites do not allow this. <Out href={url}>Open it in a new tab</Out></p>
         </>
       )}

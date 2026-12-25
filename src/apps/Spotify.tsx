@@ -1,7 +1,7 @@
 import { useState } from "preact/hooks";
 import { playlists } from "../profile";
 import { read, write } from "../store";
-import { Out, Split } from "../ui";
+import { Frame, Out, Split } from "../ui";
 
 const LINK = /open\.spotify\.com\/(?:intl-\w+\/)?(?:embed\/)?((?:track|album|playlist|artist|episode|show)\/\w+)/;
 
@@ -40,7 +40,7 @@ export default function Spotify() {
       }
     >
       <div class="player">
-        <iframe key={at} src={`https://open.spotify.com/embed/${at}?utm_source=generator`} title="Spotify player" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" />
+        <Frame key={at} name="Spotify" src={`https://open.spotify.com/embed/${at}?utm_source=generator`} title="Spotify player" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" />
         <p class="soft">Log in to Spotify in this browser to hear whole songs. <Out href={`https://open.spotify.com/${at}`}>Open in Spotify</Out></p>
       </div>
     </Split>
