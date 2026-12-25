@@ -121,13 +121,13 @@ export function setPref<K extends keyof typeof prefs>(key: K, value: (typeof pre
 }
 export const toggleDark = () => setPref("theme", isDark() ? "light" : "dark");
 
-export const show = (panel: Panel) => set({ panel: state.panel === panel ? "" : panel });
+export const show = (panel: Panel) => set({ panel: state.panel === panel ? "" : panel, toast: 0 });
 export const lock = () => set({ locked: true, panel: "" });
 
 let noticeId = 0;
 export function notify(title: string, text: string, icon = "suyash") {
   const notice = { id: ++noticeId, icon, title, text, at: Date.now() };
-  set({ notices: [notice, ...state.notices].slice(0, 20), toast: state.focus ? 0 : notice.id });
+  set({ notices: [notice, ...state.notices].slice(0, 20), toast: state.focus || state.panel ? 0 : notice.id });
   setTimeout(() => state.toast === notice.id && set({ toast: 0 }), 5000);
 }
 

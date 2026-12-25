@@ -60,7 +60,8 @@ export default function Safari() {
         <div class="empty"><p>{new URL(url).hostname} does not allow other pages to show it.</p><div class="buttons"><Out class="main" href={url}>Open in a new tab</Out></div></div>
       ) : (
         <>
-          <iframe key={url} class="fill" src={url} title="Web page" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox" />
+          {/* Other sites may not take over this page. Chrome shows no PDF in a frame with these limits, so own files go without. */}
+          <iframe key={url} class="fill" src={url} title="Web page" sandbox={url.startsWith("/") ? undefined : "allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"} />
           <p class="soft">Page stays empty? Some sites do not allow this. <Out href={url}>Open it in a new tab</Out></p>
         </>
       )}

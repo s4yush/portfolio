@@ -107,7 +107,7 @@ export function act(sentence: string): string | undefined {
   if (OPEN.test(text) && /\bnotifications?\b/.test(text)) return show("notices"), "Here are your notifications.";
   if (count === 1 && app) return open(app.id), `Opening ${app.name}.`;
 
-  if (/^(what('s| is) )?(the )?(time|date|day)( is it)?( now| today)?$|\btime kya\b|\bkitne baje\b/.test(text))
+  if (/^(what('s| is)? )?(the )?(time|date|day)( is it)?( now| today)?$|\b(time|date) kya\b|\bkitne baje\b|^aaj (kya )?(date|din)\b/.test(text))
     return `It is ${new Date().toLocaleString("en", { dateStyle: "full", timeStyle: "short" })}.`;
   const sum = text.replace(/^(what('s| is)|calculate|solve)\s+/, "").replace(/x|×/g, "*").replace(/÷/g, "/");
   if (/^[\d\s.+\-*/()%]+$/.test(sum) && /\d\s*[+\-*/%]\s*[\d(]/.test(sum)) {

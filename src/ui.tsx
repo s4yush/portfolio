@@ -46,7 +46,7 @@ export const Line = ({ d }: { d: Glyph }) =>
 export const Icon = ({ id }: { id: string }) =>
   id === "resume" ? (
     <svg class="icon" viewBox="0 0 64 64" aria-hidden="true">
-      <path d="M14 5h25l12 12v39a3 3 0 0 1-3 3H14a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3z" fill="#fff" />
+      <path d="M14 5h25l12 12v39a3 3 0 0 1-3 3H14a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3z" fill="#fff" stroke="#c4c4ca" />
       <path d="M39 5l12 12H42a3 3 0 0 1-3-3z" fill="#d3d3d8" />
       <path d="M19 27h24M19 34h24M19 41h15" stroke="#b9b9c0" stroke-width="2.500" stroke-linecap="round" />
       <path d="M11 47h40v9a3 3 0 0 1-3 3H14a3 3 0 0 1-3-3z" fill="#d42c23" />
@@ -128,8 +128,9 @@ export function usePhone() {
 
 export const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, "0")}`;
 
-// Closes a menu on Escape or on a click anywhere else.
-export function useAway(inside: string, away: () => void, on = true) {
+// Closes a menu on Escape or on a click anywhere else. A click into another page, such as the
+// Spotify player, only shows up here as "blur".
+export function useAway(inside: string, away: () => void, on = true, blur = true) {
   const run = useRef(away);
   run.current = away;
   useEffect(() => {
@@ -137,7 +138,7 @@ export function useAway(inside: string, away: () => void, on = true) {
     const check = (e: Event) => {
       if (e instanceof KeyboardEvent ? e.key === "Escape" : !(e.target instanceof Element && e.target.closest(inside))) run.current();
     };
-    const events = ["pointerdown", "keydown", "blur"];
+    const events = ["pointerdown", "keydown", ...(blur ? ["blur"] : [])];
     events.forEach((name) => addEventListener(name, check));
     return () => events.forEach((name) => removeEventListener(name, check));
   }, [on]);

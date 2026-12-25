@@ -8,7 +8,7 @@ import { fetchApp } from "./View";
 export function Launchpad() {
   const [text, setText] = useState("");
   const found = apps.filter((a) => !a.hidden && a.id !== "launchpad" && [a.name, ...(a.also ?? [])].some((n) => n.toLowerCase().includes(text.toLowerCase().trim())));
-  useAway(".launchpad button, .launchpad a, .launchpad label, .dock", () => show("launchpad"));
+  useAway(".launchpad button, .launchpad a, .launchpad label, .dock", () => show("launchpad"), true, false);
   return (
     <div class="launchpad" role="dialog" aria-label="Launchpad">
       <form onSubmit={(e) => (e.preventDefault(), found[0] && open(found[0].id))}>

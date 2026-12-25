@@ -5,10 +5,10 @@ import { useStore } from "../store";
 import { Split } from "../ui";
 
 const threads = [
-  { id: "ai", name: `${me.short} AI`, icon: "ai", first: "Hi! Ask me anything.", group: "", ideas: ["Who is Suyash?", "Show me all projects", "What can you do?"] },
-  { id: "codesphere", name: "CodeSphere", icon: "codesphere", first: "Ask me how the judge works.", group: "CodeSphere", ideas: ["Which languages can I use?", "How do mock tests work?", "Can I run my own copy?"] },
-  { id: "portfolio", name: "macOS Portfolio", icon: "suyash", first: "I'm the site you are looking at.", group: "This portfolio", ideas: ["Why is this site so fast?", "How is the music made?", "Which shortcuts are there?"] },
-  { id: "mom", name: "Mom", icon: "", first: "Beta aa ja khaana thanda ho raha hai", group: "", ideas: [] },
+  { id: "ai", name: `${me.short} AI`, icon: "ai", first: "Hi! Ask me anything.", about: "", ideas: ["Who is Suyash?", "Show me all projects", "What can you do?"] },
+  { id: "codesphere", name: "CodeSphere", icon: "codesphere", first: "Ask me how the judge works.", about: "CodeSphere", ideas: ["Which languages can I use?", "How do mock tests work?", "Can I run my own copy?"] },
+  { id: "portfolio", name: "macOS Portfolio", icon: "suyash", first: "I'm the site you are looking at.", about: "This portfolio", ideas: ["Why is this site so fast?", "How is the music made?", "Which shortcuts are there?"] },
+  { id: "mom", name: "Mom", icon: "", first: "Beta aa ja khaana thanda ho raha hai", about: "", ideas: [] },
 ];
 
 export default function Messages() {
@@ -28,7 +28,7 @@ export default function Messages() {
           </div>
         </div>
       ) : (
-        <Chat key={at} thread={at} group={thread.group} ideas={thread.ideas}>
+        <Chat key={at} thread={at} group={thread.about} ideas={thread.ideas}>
           <div class="bubble">{thread.first}</div>
         </Chat>
       )}

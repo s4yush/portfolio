@@ -29,6 +29,7 @@ export function start(ctx: BaseAudioContext, out: AudioNode, song: Song, from: n
   const wet = ctx.createGain();
   echo.buffer = room;
   wet.gain.value = song.keys === "air" ? 0.55 : 0.28;
+  bus.gain.value = 0.85;
   bus.connect(out);
   echo.connect(wet).connect(bus);
 

@@ -17,7 +17,7 @@ export default function AppStore() {
         </div>
       </article>
       <h2>More projects</h2>
-      <ul class="rows">
+      <ul class="rows wide">
         {rest.map((p) => (
           <li key={p.id}><Icon id={p.id} /><span><strong>{p.name}</strong>{p.about}</span><Out href={p.live || p.code}>Open</Out></li>
         ))}

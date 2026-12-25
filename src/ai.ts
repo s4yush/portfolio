@@ -7,16 +7,30 @@ import { say } from "./voice";
 type Answer = { text: string; page?: string };
 let model = true; // turns false when the server has no key
 
-function fromNotes(question: string, group: string): Answer {
-  const text = question.toLowerCase();
-  if (/^\W*(hi+|hello|hey|namaste|yo)\b/.test(text) && text.length < 24)
+const page = (id: string): Answer => ({ text: pages.find((p) => p.id === id)!.text, page: id });
+
+function fromNotes(chat: Line[], group: string): Answer {
+  const question = chat.at(-1)!.text;
+  const text = question.toLowerCase().trim();
+  const seen = chat.flatMap((l) => l.page ?? []);
+  const last = pages.find((p) => p.id === seen.at(-1));
+
+  if (/^\W*(hi+|hello|hey|namaste|yo|how are you|kaise ho|kya haal)\b/.test(text) && text.length < 24)
     return { text: `Hi! I'm ${me.short} AI. Ask me anything about ${me.short}, CodeSphere or this site. I can also open apps and play music.` };
   if (/\b(thanks|thank you|shukriya|dhanyavaad)\b/.test(text)) return { text: "You're welcome!" };
-  if (/\b(who|what) are you\b|\b(tum|aap) (kaun|kya)\b/.test(text)) return { text: pages.find((p) => p.id === "site-ai")!.text, page: "site-ai" };
-  const [best] = find(question, 1, group);
-  return best
-    ? { text: best.page.text, page: best.page.id }
-    : { text: `I don't have a note about that. I can tell you about ${me.short}, **CodeSphere**, **this portfolio** and the **GitHub profile**: how they work, what they are built with, or how to use them.` };
+  if (/\b(who|what) are you\b|\bwhat can you do\b|\b(tum|aap) (kaun|kya)\b|^help\b|kya kar sakte/.test(text)) return page("site-ai");
+  if (last && /^(tell me |show me |and )?(more|aur|go on|continue|next|details?)\b/.test(text) && text.length < 30) {
+    const next = pages.find((p) => p.group === last.group && !seen.includes(p.id));
+    if (next) return page(next.id);
+  }
+  // "How is it built?" means the project of the last answer.
+  const pull = /\b(it|its|iska|isme|isko|uska|usme)\b/.test(text) ? 4 : group ? 2 : 1;
+  const [best] = find(question, 1, group || last?.group, pull);
+  if (best) return page(best.page.id);
+  // Unknown words, but it is clear which project is meant.
+  if (/code ?sphere/.test(text)) return page("cs");
+  if (/portfolio/.test(text)) return page("site");
+  return { text: `I don't have a note about that. I can tell you about ${me.short}, **CodeSphere**, **this portfolio** and the **GitHub profile**: how they work, what they are built with, or how to use them.` };
 }
 
 // Asks the language model on the server. Returns nothing when it cannot answer.
@@ -55,7 +69,7 @@ export async function ask(chat: Line[], show: (text: string) => void, group = ""
     const [best] = find(question, 1, group);
     if (text) return { text, page: best?.score > 3 ? best.page.id : undefined };
   }
-  const answer = fromNotes(question, group);
+  const answer = fromNotes(chat, group);
   const words = answer.text.split(/(?<=\s)/);
   for (let i = 5; i < words.length; i += 5) {
     show(words.slice(0, i).join(""));

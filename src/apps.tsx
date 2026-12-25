@@ -27,7 +27,7 @@ export const apps: App[] = [
   { id: "music", name: "Music", size: [760, 520], load: () => import("./apps/Music"), dock: true },
   { id: "spotify", name: "Spotify", size: [760, 540], load: () => import("./apps/Spotify"), dock: true },
   { id: "terminal", name: "Terminal", size: [640, 420], load: () => import("./apps/Terminal"), dock: true, also: ["shell"] },
-  { id: "vscode", name: "VS Code", size: [980, 620], load: () => import("./apps/VsCode"), dock: true, phone: false, also: ["vscode", "code editor", "source code"] },
+  { id: "vscode", name: "VS Code", size: [980, 620], load: () => import("./apps/VsCode"), dock: true, also: ["vscode", "code editor", "source code"] },
   { id: "settings", name: "Settings", size: [660, 480], load: () => import("./apps/Settings"), dock: true, also: ["system settings"] },
   { id: "appstore", name: "App Store", size: [780, 560], load: () => import("./apps/AppStore"), also: ["store"] },
   { id: "youtube", name: "YouTube", size: [820, 560], load: () => import("./apps/YouTube"), also: ["videos"] },
@@ -37,7 +37,7 @@ export const apps: App[] = [
   { id: "bear", name: "Bear", size: [840, 580], load: () => import("./apps/Bear"), also: ["documentation", "docs"] },
   { id: "typora", name: "Typora", size: [860, 560], load: () => import("./apps/Typora"), also: ["markdown editor"] },
   { id: "clock", name: "Clock", size: [560, 460], load: () => import("./apps/Clock"), also: ["stopwatch"] },
-  { id: "calculator", name: "Calculator", size: [280, 440], load: () => import("./apps/Calculator") },
+  { id: "calculator", name: "Calculator", size: [280, 474], load: () => import("./apps/Calculator") },
   { id: "mac", name: "About This Mac", size: [320, 460], load: () => import("./apps/Mac"), hidden: true, phone: false },
 ];
 export const appOf = (id: string) => apps.find((a) => a.id === id)!;
