@@ -57,7 +57,7 @@ export const pages = [
   },
   {
     id: "cs-mock", group: "CodeSphere", title: "Mock tests", keys: "codesphere mock test exam interview timed clock timer",
-    text: `A mock test on CodeSphere gives you 1 to 6 random questions and a clock from 10 minutes to 3 hours. You choose the level. Hints, editorials and discussions stay closed until the test ends, so it feels like a real one.`,
+    text: `Open **Mock test** in the menu of CodeSphere and choose three things: the level (mixed, easy, medium or hard), 1 to 6 random questions, and 15 minutes to 2 hours. Then press **Start the test**.\n\nHints, editorials and discussions of these questions stay closed until the test ends, so it feels like a real one.`,
   },
   {
     id: "cs-questions", group: "CodeSphere", title: "Adding questions", keys: "codesphere question add own write import json admin area moderate",
