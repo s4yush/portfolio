@@ -28,7 +28,7 @@ export const pages = [
   },
 
   {
-    id: "cs", group: "CodeSphere", title: "What CodeSphere is", keys: "codesphere leetcode practice overview",
+    id: "cs", group: "CodeSphere", title: "What CodeSphere is", keys: "codesphere leetcode practice overview link address url",
     text: `CodeSphere is a LeetCode-style website for practising coding questions. You write code in the browser in seven languages, and it is checked against hidden tests in seconds.\n\nIt has a roadmap, timed mock tests, discussions, streaks, profiles and a leaderboard. Everyone can read the questions without an account.\n\n[Open CodeSphere](${cs.live}) · [Read the code](${cs.code})`,
   },
   {
@@ -125,8 +125,8 @@ export const pages = [
     text: `- \`src/profile.js\` has the name, texts, projects, playlists and videos. Change a line and it changes everywhere.\n- \`src/knowledge.js\` has the notes the AI answers from\n- \`src/apps/\` has one file for each app\n- \`src/Window.tsx\` moves and sizes the windows\n- \`src/synth.ts\` plays the music\n- \`api/ask.js\` talks to the language model`,
   },
   {
-    id: "site-hosting", group: "This portfolio", title: "Where it is hosted", keys: "portfolio site host vercel server online licence license reuse copy fork",
-    text: `The portfolio is on **Vercel**: finished files plus one small function for the AI. The key for the language model stays on the server.\n\nThe code is on [GitHub](${site.code}) under the MIT licence, so you may use it for your own site.`,
+    id: "site-hosting", group: "This portfolio", title: "Where it is hosted", keys: "portfolio site host vercel server online link address url licence license reuse copy fork",
+    text: `The portfolio is at [s4yush-portfolio.vercel.app](https://s4yush-portfolio.vercel.app). It runs on **Vercel**: finished files plus one small function for the AI. The key for the language model stays on the server.\n\nThe code is on [GitHub](${site.code}) under the MIT licence, so you may use it for your own site.`,
   },
   {
     id: "site-privacy", group: "This portfolio", title: "Privacy", keys: "portfolio site privacy data camera record store save",

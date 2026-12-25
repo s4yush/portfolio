@@ -2,7 +2,7 @@
 
 A macOS-style desktop that runs in your browser, with more than twenty apps, its own music and an AI that knows every project. On a phone it turns into a home screen.
 
-**[Open the site](https://portfolio-s4yush.vercel.app)**
+**[Open the site](https://s4yush-portfolio.vercel.app)**
 
 ![The desktop with the About Me and Projects windows open](docs/desktop.jpg)
 
