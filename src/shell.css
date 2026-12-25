@@ -121,7 +121,10 @@ button:disabled { opacity: 0.45; cursor: default; }
 .lights button:nth-child(3)::before { background: #28c840; }
 .window:not(.front):not(:hover) .lights button::before { background: rgb(128 128 128 / 0.4); }
 .lights button:hover::before { filter: brightness(0.82); }
-.view { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; container-type: inline-size; }
+.view { position: relative; flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; container-type: inline-size; }
+/* Shown after a short moment, so a fast connection never sees it. */
+.waiting { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--soft); font-size: 13px; animation: in 0.2s 0.35s both; }
+.waiting i { width: 18px; height: 18px; border: 2px solid var(--line); border-top-color: var(--soft); border-radius: 50%; animation: turn 0.8s linear infinite; }
 .window > i { position: absolute; touch-action: none; }
 .size-x { top: 38px; right: 0; bottom: 14px; width: 5px; cursor: ew-resize; }
 .size-y { left: 14px; right: 14px; bottom: 0; height: 5px; cursor: ns-resize; }
@@ -223,6 +226,7 @@ button:disabled { opacity: 0.45; cursor: default; }
   .files { display: none; }
 }
 @keyframes in { from { opacity: 0; } }
+@keyframes turn { to { transform: rotate(1turn); } }
 @keyframes pop { from { opacity: 0; transform: scale(0.95); } }
 @keyframes zoom { from { transform: scale(1.12); } }
 @keyframes rise { from { opacity: 0; transform: translateY(5vh) scale(0.94); } }

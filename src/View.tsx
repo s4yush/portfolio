@@ -16,7 +16,7 @@ export function View({ id }: { id: string }) {
     if (!App) fetchApp(id).then(() => setState("ready"), () => setState("failed"));
   }, []);
   if (App) return <App />;
-  if (state === "wait") return null;
+  if (state === "wait") return <p class="waiting" role="status"><i />Loading…</p>;
   return (
     <div class="empty">
       <p>This app could not be loaded. Check your connection.</p>

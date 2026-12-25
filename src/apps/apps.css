@@ -204,9 +204,7 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border: 0; bo
 /* Pages from other sites */
 .frame { flex: 1; position: relative; min-height: 0; overflow: hidden; }
 .frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; }
-.frame p { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--soft); font-size: 13px; }
 .frame:not(.ready)::after { content: ""; position: absolute; inset: 0 0 auto; height: 2px; background: linear-gradient(90deg, transparent, var(--accent), transparent); animation: pass 1.4s linear infinite; pointer-events: none; }
-.frame p i { width: 18px; height: 18px; border: 2px solid var(--line); border-top-color: var(--soft); border-radius: 50%; animation: turn 0.8s linear infinite; }
 
 /* Safari, Maps and VS Code */
 .safari, .maps { height: 100%; display: flex; flex-direction: column; }
@@ -385,4 +383,3 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border: 0; bo
 @keyframes up { from { opacity: 0; transform: translateY(8px); } }
 @keyframes dot { from { opacity: 0.25; transform: translateY(2px); } }
 @keyframes pass { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
-@keyframes turn { to { transform: rotate(1turn); } }

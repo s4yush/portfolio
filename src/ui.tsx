@@ -64,7 +64,7 @@ export function Frame({ name, wait = 5000, ...page }: { name: string; wait?: num
   const [ready, setReady] = useState(false);
   return (
     <div class={`frame ${ready ? "ready" : ""}`}>
-      {!ready && <p role="status"><i />Loading {name}…</p>}
+      {!ready && <p class="waiting" role="status"><i />Loading {name}…</p>}
       <iframe {...page} onLoad={() => setTimeout(() => setReady(true), wait)} />
     </div>
   );
